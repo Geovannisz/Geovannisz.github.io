@@ -23,9 +23,9 @@ networks.forEach(([name,url,id],i)=>{
 const pages = 'https://geovanni.dev/';
 const projects = [
  ['Layout Generator','LayoutGeneratorBINGO','science web','antenna','Python · JavaScript · OSKAR','Uma bancada virtual para distribuir antenas, comparar padrões de feixe e exportar configurações para o OSKAR.','A virtual workbench for placing antennas, comparing beam patterns and exporting OSKAR configurations.','https://layout.bingotelescope.org/'],
- ['Leonida Exchange','leonida-exchange','games','chart-candlestick','GTA VI · Story Mode','Criei um mercado de ações e criptoativos no celular do jogo. Notícias locais, ordens e dividendos fazem parte da experiência. Os arquivos das versões no GitHub somaram 39.917 downloads até 29/12/2026.','I built a stock and crypto market inside the in-game phone, complete with local news, trading orders and dividends. GitHub release assets reached 39,917 downloads by Dec 29, 2026.',github+'/leonida-exchange/releases'],
+ ['Leonida Exchange','leonida-exchange','games','chart-candlestick','GTA VI · Story Mode','Criei um mercado de ações e criptoativos no celular do jogo. Notícias locais, ordens e dividendos fazem parte da experiência.','I built a stock and crypto market inside the in-game phone, complete with local news, trading orders and dividends.',github+'/leonida-exchange/releases'],
  ['SN Ia','SN_Ia','science','orbit','Cosmology · MCMC','Usei dados de supernovas do tipo Ia e cadeias de Markov para estimar parâmetros cosmológicos e medir suas incertezas.','I used Type Ia supernova data and Markov chains to estimate cosmological parameters and quantify their uncertainties.'],
- ['Spotify Radio Bridge','Spotify-Radio-Bridge','games','audio-lines','Windows · Spotify · Plex','Integrei Spotify, arquivos locais e playlists importadas à rádio do jogo, do painel do carro aos receptores portáteis.','I integrated Spotify, local audio and imported playlists into the game radio, from the car dashboard to handheld receivers.'],
+ ['Spotify Radio Bridge','Spotify-Radio-Bridge','games','audio-lines','GTA VI · Windows · Spotify · Plex','Integrei Spotify, arquivos locais e playlists importadas à rádio do GTA VI, do painel do carro aos receptores portáteis.','I integrated Spotify, local audio and imported playlists into the GTA VI radio, from the car dashboard to handheld receivers.'],
  ['BINGO Telescope','BINGO-Telescope-site','science web','radio-tower','Astro · TypeScript · Tailwind','Projetei e publiquei o site oficial do radiotelescópio para apresentar a ciência, a equipe e as etapas do projeto.','I designed and launched the official radio telescope website to introduce its science, team and project stages.','https://bingotelescope.org/'],
  ['Curso Online de Física','COF','web science','book-open','COF · Web','Criei e ministrei um curso de preparação para a graduação em Física, com aulas de cálculo, álgebra linear e geometria analítica.','I designed and taught a preparatory course for physics undergraduates covering calculus, linear algebra and analytic geometry.',github+'/COF/blob/main/AulasGravadas.md'],
  ['BRICS-AGAC 2025','BRICS-AGAC-2025','web','calendar-days','João Pessoa · BRICS','Desenvolvi o site do simpósio e cuidei do fluxo de inscrições como integrante da organização local.','I built the symposium website and managed registration as part of the local organizing committee.',pages+'BRICS-AGAC-2025/'],
@@ -34,8 +34,9 @@ const projects = [
 ];
 let en = false, filter = 'all';
 function render(){
+ renderActivity(en);
  $('.projects').innerHTML = projects.filter(p=>filter==='all'||p[2].includes(filter)).map(([name,repo,,sym,tags,pt,eng,url])=>
-  '<article class="card">'+icon(sym)+'<h3>'+name+'</h3><p>'+(en?eng:pt)+'</p><div class="tags">'+tags+'</div><div><a href="'+github+'/'+repo+'">GitHub ↗</a>'+(url?'<a href="'+url+'">'+(en?'Visit':'Acessar')+' ↗</a>':'')+'</div></article>'
+  '<article class="card">'+icon(sym)+'<h3>'+name+'</h3><p>'+(en?eng:pt)+'</p><div class="tags">'+tags+'</div>'+repoStats(repo,en)+'<div><a href="'+github+'/'+repo+'">GitHub ↗</a>'+(url?'<a href="'+url+'">'+(en?'Visit':'Acessar')+' ↗</a>':'')+'</div></article>'
  ).join('');
  all('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter));
 }
@@ -57,7 +58,7 @@ $('#lang').onclick = ()=>{
   el.dataset.pt??=el.textContent;
   el.textContent=en?el.dataset.en:el.dataset.pt;
  });
- render(); motionLabel();
+ render(); motionLabel(); updateBeam();
 };
 function menu(open){
  $('nav').classList.toggle('open',open);
@@ -71,6 +72,7 @@ $('#object').onclick=()=>$('dialog').showModal();
 $('dialog button').onclick=()=>$('dialog').close();
 const links=all('nav a');
 function scrollState(){
+ $('#progress').style.transform='scaleX('+scrollY/Math.max(1,root.scrollHeight-innerHeight)+')';
  const current=links.filter(a=>$(a.hash).getBoundingClientRect().top<innerHeight*.35).pop();
  links.forEach(a=>a.classList.toggle('active',a===(innerHeight+scrollY>=root.scrollHeight-3?links.at(-1):current)));
 }
@@ -79,20 +81,7 @@ scrollState();
 const clock = new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',timeStyle:'medium'});
 function tick(){$('time').textContent=clock.format(new Date())+' UTC'}
 tick(); setInterval(tick,1000);
-const count=$('#count');
-function array(){
- const ctx=$('#array').getContext('2d'),n=Number(count.value);
- $('output').value=n;
- ctx.clearRect(0,0,820,450);
- ctx.strokeStyle='#ffd19b39';
- for(let r=40;r<=200;r+=40){ctx.beginPath();ctx.arc(410,225,r,0,Math.PI*2);ctx.stroke()}
- for(let i=0;i<n;i++){
-  const angle=i*Math.PI*(3-Math.sqrt(5)),r=196*Math.sqrt(i/n);
-  ctx.fillStyle=i%7?'#ffa856':'#fff6df';
-  ctx.beginPath();ctx.arc(410+r*Math.cos(angle),225+r*Math.sin(angle),5,0,Math.PI*2);ctx.fill();
- }
-}
-array(); count.oninput=array;
+initBeam();
 const sky=$('#stars'),ctx=sky.getContext('2d'),wave=$('#wave').getContext('2d');
 let stars=[],paused=matchMedia('(prefers-reduced-motion: reduce)').matches,frame,last=0,dx=0,dy=0;
 function size(){
