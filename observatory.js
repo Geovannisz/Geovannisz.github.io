@@ -10,10 +10,10 @@ function shortDate(iso, english) {
 function repoStats(repo, english) {
   const r = stats?.repos[repo];
   if (!r) return '';
-  const metric = (sym,n,name,prefix='') => '<span>'+icon(sym)+'<b>'+prefix+formatNumber(n,english)+'</b> '+name+'</span>';
+  const metric = (sym,n,name,prefix='') => '<span'+(sym==='eye'&&r.inferredDays?' title="'+(english?'Projected lifetime views':'Visitas acumuladas projetadas')+'"':'')+'>'+icon(sym)+'<b>'+prefix+formatNumber(n,english)+'</b> '+name+'</span>';
   return '<div class="repo-stats">'+metric('star',r.stars,english?'Stars':'Estrelas')+
     metric('git-fork',r.forks,'Forks')+
-    (r.views!=null?metric('eye',r.views,english?'Views':'Visitas',r.inferredDays?'≈':''):'')+
+    (r.views!=null?metric('eye',r.views,english?'Views':'Visitas',''):'')+
     '</div>'+(r.downloads!=null?'<div class="downloads">'+icon('download')+formatNumber(r.downloads,english)+' downloads</div>':'');
 }
 function renderActivity(english) {

@@ -7,6 +7,7 @@ import os
 from datetime import datetime, timezone, date
 from pathlib import Path
 import re
+from statistics import median
 import subprocess
 import sys
 
@@ -61,6 +62,23 @@ def summary(activity):
         "total": cal["totalContributions"],
         "calendar": {d["date"]: d["contributionCount"] for w in cal["weeks"] for d in w["contributionDays"]},
     }
+
+
+def seed_science(repos):
+    group = ("LayoutGeneratorBINGO", "SN_Ia", "BINGO-Telescope-site", "COF",
+             "spiral-arrangement-of-tiles", "SimuladorDeMercado")
+    peers = [repos[name] for name in group if repos.get(name, {}).get("days")]
+    if not peers:
+        return
+    def rate(r):
+        days = r["days"]
+        keys = sorted(days)[:14]
+        return sum(days[k] for k in keys) / len(keys)
+    base = median(map(rate, peers))
+    for record in peers:
+        if record.get("inferredDays") and record.get("dailyBase") == 0 and base > 0:
+            record["dailyBase"] = base
+            lifetime(record)
 
 
 def lifetime(record):
@@ -164,6 +182,7 @@ def collect(skip_traffic, push=False):
 
     with concurrent.futures.ThreadPoolExecutor(3) as pool:
         snapshot["repos"] = dict(pool.map(project, enumerate(names)))
+    seed_science(snapshot["repos"])
     if push:
         publish(snapshot)
     temp = FILE.with_suffix(".tmp")

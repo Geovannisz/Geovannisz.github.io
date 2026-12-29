@@ -33,15 +33,35 @@ const projects = [
  ['Simulador de Mercado','SimuladorDeMercado','science','activity','Python · Monte Carlo','Explorei como caminhadas aleatórias e modelos da física podem reproduzir flutuações de preços.','I explored how random walks and physics models can reproduce price fluctuations.']
 ];
 let en = false, filter = 'all';
+function badges(categories){
+ const labels=en?{science:'Science',games:'Games',web:'Web'}:{science:'Ciência',games:'Jogos',web:'Web'};
+ return '<span class="badges">'+categories.split(' ').map(key=>'<button class="'+key+'" data-category="'+key+'">'+labels[key]+'</button>').join('')+'</span>';
+}
+function spark(repo){
+ const days=stats?.repos[repo]?.days;
+ if(!days)return '';
+ const counts=Object.keys(days).sort().slice(-14).map(d=>days[d]);
+ const max=Math.max(1,...counts);
+ const title=(en?'Recent views per day':'Visitas recentes por dia')+' · '+counts.join(' / ');
+ const bars=counts.map((v,i)=>'<rect x="'+i*7+'" y="'+(30-26*v/max)+'" width="4" height="'+(2+26*v/max)+'" rx="2"/>').join('');
+ return '<svg class="spark" viewBox="0 0 98 34" role="img" aria-label="'+title+'"><title>'+title+'</title>'+bars+'</svg>';
+}
 function render(){
  renderActivity(en);
- $('.projects').innerHTML = projects.filter(p=>filter==='all'||p[2].includes(filter)).map(([name,repo,,sym,tags,pt,eng,url])=>
-  '<article class="card">'+icon(sym)+'<h3>'+name+'</h3><p>'+(en?eng:pt)+'</p><div class="tags">'+tags+'</div>'+repoStats(repo,en)+'<div><a href="'+github+'/'+repo+'">GitHub ↗</a>'+(url?'<a href="'+url+'">'+(en?'Visit':'Acessar')+' ↗</a>':'')+'</div></article>'
+ $('.projects').innerHTML = projects.filter(p=>filter==='all'||p[2].includes(filter)).map(([name,repo,categories,sym,tags,pt,eng,url])=>
+  '<article class="card">'+icon(sym)+spark(repo)+'<h3>'+name+'</h3><p>'+(en?eng:pt)+'</p><div class="tags">'+tags+'</div>'+repoStats(repo,en)+'<div><a href="'+github+'/'+repo+'">GitHub ↗</a>'+(url?'<a href="'+url+'">'+(en?'Visit':'Acessar')+' ↗</a>':'')+badges(categories)+'</div></article>'
  ).join('');
  all('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter));
 }
 render();
 all('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter; render()});
+$('.projects').onclick=e=>{
+ const b=e.target.closest('[data-category]');
+ if(!b)return;
+ const control=$('[data-filter="'+b.dataset.category+'"]');
+ control.click();control.focus({preventScroll:true});
+ $('.filters').scrollIntoView({block:'start'});
+};
 $('.projects').onpointermove = e=>{
  const el=e.target.closest('.card');
  if(!el)return;

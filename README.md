@@ -12,7 +12,7 @@ Portfólio bilíngue de Geovanni Fernandes Garcia. Abra index.html diretamente o
 
 ## Divulgação e materiais
 
-[Dois Físicos e um Vetor](https://www.youtube.com/@doisfisicos) alcançou 858.378 visualizações. O grupo [Astronomia e Astrofísica](https://www.facebook.com/groups/181112585774626) ultrapassou 285 mil membros. O site também reúne aulas, exercícios e um tutorial de LaTeX.
+[Dois Físicos e um Vetor](https://www.youtube.com/@doisfisicos) alcançou mais de 850 mil visualizações. O grupo [Astronomia e Astrofísica](https://www.facebook.com/groups/181112585774626) ultrapassou 285 mil membros. O site também reúne aulas, exercícios e um tutorial de LaTeX.
 
 O gráfico interativo usa as 580 linhas de [dados.csv](https://github.com/Geovannisz/SN_Ia/blob/5c5791471228c8ccc5cc1f2d9ac941ed058704c5/dados.csv) ordenadas por redshift. A escala horizontal é logarítmica. As setas do teclado percorrem as observações no controle deslizante.
 
@@ -30,5 +30,5 @@ O frontend lê metrics.js localmente e nunca recebe credenciais. Para atualizar 
 
 - A tarefa GeovanniDev-Metrics do Windows executa `python -B scripts/metrics.py --publish` às 06h37 locais. Com a sessão e o GitHub CLI autenticados, publica apenas metrics.js pela API de conteúdo, verificando o SHA antes de gravar. O restante do clone não é enviado.
 - Às 11h37 UTC, o GitHub Actions verifica se já houve atualização no dia. Caso necessário, atualiza as métricas públicas. Para consultar tráfego também no Actions, use o segredo TRAFFIC_TOKEN com acesso de leitura a Administration nos projetos selecionados.
-- Cada data UTC tem uma única contagem. A base inicial usa a média diária das primeiras 14 datas disponíveis multiplicada pelos dias anteriores sem registro. A partir daí são somadas as diferenças por data. Somente dias encerrados entram na conta. [API de tráfego](https://docs.github.com/en/rest/metrics/traffic#get-page-views).
+- Cada data UTC tem uma única contagem. A base inicial usa a média diária das primeiras 14 datas disponíveis multiplicada pelos dias anteriores sem registro. Quando a amostra inicial é zero em um projeto científico, a base usa a mediana das taxas diárias dos seis projetos de ciência. A partir daí são somadas as diferenças por data. Somente dias encerrados entram na conta. [API de tráfego](https://docs.github.com/en/rest/metrics/traffic#get-page-views).
 - O calendário apresenta o período anual padrão do GitHub ou um ano civil. Os totais seguem a atribuição de contribuições do GitHub e podem incluir outras categorias além de commits, pull requests e reviews. Dias ativos são datas com pelo menos uma contribuição. A visibilidade das contribuições depende da conta que faz a coleta. Nenhum nome de projeto privado é incluído.

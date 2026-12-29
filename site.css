@@ -261,3 +261,16 @@ footer{font-size:12px}.reach{gap:4px}.reach span{margin-bottom:12px}
 @media(max-width:900px){
  #supernovas{grid-template-columns:1fr;gap:26px}
 }
+
+.card{position:relative}
+.card .spark{position:absolute;top:25px;right:25px;width:92px;height:32px;fill:#ffab6180;transition:fill .3s}
+.card:hover .spark{fill:var(--gold)}
+.card div:last-child{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.badges{display:flex;gap:5px;margin-left:auto;align-items:center}
+.badges button{font:11px Plex,monospace;padding:7px 8px;border-radius:6px;border:1px solid color-mix(in srgb,currentColor 25%,transparent);background:color-mix(in srgb,currentColor 7%,transparent)}
+.badges .science{color:#ffbe7e}
+.badges .games{color:#c1afff}
+.badges .web{color:#83d6d6}
+.badges button:hover{background:#ffffff22;transform:translateY(-2px)}
+.filters{scroll-margin-top:100px}
+@media(max-width:740px){.badges button{min-height:36px}.card .spark{top:20px;right:20px}}
