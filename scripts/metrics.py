@@ -1,5 +1,6 @@
 """Update the portfolio's local snapshot via an authenticated GitHub CLI."""
 import argparse
+import base64
 import concurrent.futures
 import json
 import os
@@ -62,7 +63,47 @@ def summary(activity):
     }
 
 
-def collect(skip_traffic):
+def lifetime(record):
+    days = record.get("days", {})
+    if not days:
+        return
+    keys = sorted(days)
+    sample = keys[:14]
+    record.setdefault("dailyBase", sum(days[k] for k in sample) / len(sample))
+    span = (date.fromisoformat(keys[-1]) - date.fromisoformat(record["created"])).days + 1
+    missing = max(0, span - len(days))
+    record["inferredDays"] = missing
+    record["views"] = sum(days.values()) + int(record["dailyBase"] * missing + .5)
+
+
+ENDPOINT = f"repos/{OWNER}/{OWNER}.github.io/contents/metrics.js"
+
+
+def publish(snapshot):
+    remote = api(ENDPOINT + "?ref=main")
+    source = base64.b64decode(remote["content"]).decode("utf-8")
+    prior = json.loads(source.strip().removeprefix(PREFIX).removesuffix(";"))
+    if prior["updated"] > snapshot["updated"]:
+        raise RuntimeError("Remote snapshot is newer. Refresh before publishing.")
+    if prior["repos"].keys() != snapshot["repos"].keys():
+        raise RuntimeError("Project list changed. Update the local clone first.")
+    for name, record in snapshot["repos"].items():
+        previous = prior["repos"][name]
+        if previous["id"] != record["id"]:
+            raise RuntimeError("Repository identity changed")
+        record["days"] = {**previous.get("days", {}), **record.get("days", {})}
+        lifetime(record)
+    payload = {"message": "Refresh project statistics", "branch": "main",
+               "sha": remote["sha"], "content": base64.b64encode(serialize(snapshot)).decode("ascii")}
+    subprocess.run(["gh", "api", "-X", "PUT", ENDPOINT, "--input", "-", "--silent"],
+                   input=json.dumps(payload).encode("utf-8"), timeout=60, check=True)
+
+
+def serialize(snapshot):
+    return (PREFIX + json.dumps(snapshot, separators=(",", ":")) + ";\n").encode("utf-8")
+
+
+def collect(skip_traffic, push=False):
     now = datetime.now(timezone.utc)
     old = {}
     if FILE.exists():
@@ -118,12 +159,15 @@ def collect(skip_traffic):
                     for release in page if not release["draft"] for asset in release["assets"])
             except (RuntimeError, ValueError, KeyError, subprocess.TimeoutExpired) as exc:
                 failed.append(f"{name} releases: {exc}")
+        lifetime(record)
         return name, record
 
     with concurrent.futures.ThreadPoolExecutor(3) as pool:
         snapshot["repos"] = dict(pool.map(project, enumerate(names)))
+    if push:
+        publish(snapshot)
     temp = FILE.with_suffix(".tmp")
-    temp.write_text(PREFIX + json.dumps(snapshot, separators=(",", ":")) + ";\n", encoding="utf-8")
+    temp.write_bytes(serialize(snapshot))
     temp.replace(FILE)
     print(snapshot["updated"], len(names), "projects,", snapshot["total"], "contributions")
     for msg in failed:
@@ -134,4 +178,6 @@ def collect(skip_traffic):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skip-traffic", action="store_true", help="Keep previously saved daily view counts")
-    sys.exit(collect(parser.parse_args().skip_traffic))
+    parser.add_argument("--publish", action="store_true", help="Publish only metrics.js on the portfolio main branch")
+    args = parser.parse_args()
+    sys.exit(collect(args.skip_traffic, args.publish))

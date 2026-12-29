@@ -15,6 +15,7 @@
 <script defer src="metrics.js"></script>
 <script defer src="observatory.js"></script>
 <script defer src="site.js"></script>
+<script defer src="supernovae.js"></script>
 </head>
 <body>
 <header>
@@ -112,6 +113,22 @@
 <details><summary data-en="Technical toolkit">Ferramentas de trabalho</summary>
 <p>Python · NumPy · SciPy · Pandas · Matplotlib · Astropy · Plotly · Dash · PyTorch · TensorFlow · MATLAB · OSKAR · IRAF · DS9 · LaTeX</p><p>C# · SQL · Bash · Linux · SSH · Git · Flask · REST · HTML · CSS · JavaScript</p></details>
 </section>
+<section id="supernovas" class="wrap split">
+<article>
+<div class="label">02.1 / <span data-en="Observational cosmology">Cosmologia observacional</span></div>
+<h2 data-en="580 supernovae.">580 supernovas.</h2>
+<p data-en="Each point is a Type Ia supernova. The farther right it lies, the more the expansion of the Universe has stretched its light. Higher points correspond to greater luminosity distances.">Cada ponto é uma supernova do tipo Ia. Quanto mais à direita, mais a expansão do Universo esticou a luz que chegou até nós. Quanto mais alto, maior a distância de luminosidade.</p>
+<p data-en="I used Markov chains to investigate which combinations of cosmological parameters best describe these observations. Select a point to see its distance modulus and uncertainty.">Usei cadeias de Markov para investigar quais combinações de parâmetros cosmológicos melhor descrevem essas observações. Selecione um ponto para ver o módulo de distância e sua incerteza.</p>
+<a class="textlink" href="https://github.com/Geovannisz/SN_Ia/blob/main/ProjetoSN_Ia.ipynb"><span data-en="Explore the notebook">Explorar o notebook</span> ↗</a>
+</article>
+<div class="observations">
+<div class="label"><span data-en="Hubble diagram">Diagrama de Hubble</span><i data-icon="orbit"></i></div>
+<canvas id="hubble" role="img" aria-label="Diagrama de Hubble / Hubble diagram"></canvas>
+<div class="reading"><label for="sn" data-en="Select a supernova">Escolha uma supernova</label><span id="sn-id"></span></div>
+<input type="range" min="0" max="579" value="455" id="sn">
+<div id="reading" aria-live="polite"></div>
+</div>
+</section>
 <section id="projetos" class="wrap">
 <div class="label">03 / <span data-en="Selected work">Seleção de trabalhos</span></div>
 <h2><span data-en="Projects">Projetos</span><em>.</em></h2>
@@ -125,7 +142,6 @@
 </div>
 <div class="filters"><button data-filter="all" aria-pressed="true" data-en="All">Todos</button><button data-filter="science" data-en="Science">Ciência</button><button data-filter="games" data-en="Games">Jogos</button><button data-filter="web">Web</button></div>
 <div class="projects"></div>
-<p class="note" data-en="Stars and forks are current counts at collection time. Each view total covers the dates shown on the card. GitHub provides 14 days of traffic per request. Release downloads count files, including repeat downloads.">Estrelas e forks refletem a última coleta. As visitas somam as visualizações nas datas de cada cartão. O GitHub fornece 14 dias de tráfego por consulta. Downloads contam arquivos de releases, inclusive downloads repetidos.</p>
 <a class="textlink" href="https://github.com/Geovannisz?tab=repositories"><span data-en="All GitHub repositories">Todos os repositórios no GitHub</span> ↗</a>
 </section>
 <section id="ensino" class="wrap">
@@ -133,9 +149,18 @@
 <h2 data-en="Beyond the lab.">Além do laboratório.</h2>
 <p data-en="From 2025 to 2026, I taught in the experimental physics labs at IF-USP as a teaching assistant. I helped students diagnose circuits, collect data and work out how much confidence to place in a measurement.">De 2025 a 2026, fui monitor bolsista de Física Experimental no IF-USP. Ajudei estudantes a diagnosticar circuitos, coletar dados e entender quanta confiança podiam depositar em uma medida.</p>
 <div class="reach">
-<a href="https://www.youtube.com/@doisfisicos"><strong>600k+</strong><span data-en="views · channel founder">visualizações · fundador do canal</span>Dois Físicos e um Vetor ↗</a>
-<a href="https://www.facebook.com/groups/181112585774626"><strong>280k+</strong><span data-en="members · group admin">membros · administrador</span>Astronomia e Astrofísica ↗</a>
+<a href="https://www.youtube.com/@doisfisicos"><strong data-en="858,378">858.378</strong><span data-en="views · channel founder">visualizações · fundador do canal</span>Dois Físicos e um Vetor ↗</a>
+<a href="https://www.facebook.com/groups/181112585774626"><strong>285k+</strong><span data-en="members · group admin">membros · administrador</span>Astronomia e Astrofísica ↗</a>
 <a href="https://github.com/Geovannisz/COF/blob/main/AulasGravadas.md"><strong>30+</strong><span data-en="students · creator and teacher">alunos · criador e professor</span>Curso Online de Física ↗</a>
+</div>
+</section>
+<section id="biblioteca" class="wrap">
+<div class="label">04.1 / <span data-en="Open resources">Material aberto</span></div>
+<h2 data-en="Study library.">Biblioteca de estudos.</h2>
+<div class="library">
+<a href="https://github.com/Geovannisz/COF/blob/main/AulasGravadas.md"><i data-icon="book-open"></i><span><b data-en="Recorded lectures">Aulas gravadas</b><small data-en="Calculus I and Physics I · COF">Cálculo I e Física I · COF</small></span><i data-icon="arrow-up-right"></i></a>
+<a href="https://github.com/Geovannisz/CalculoNumerico"><i data-icon="activity"></i><span><b data-en="Numerical methods">Cálculo numérico</b><small data-en="Seven Python exercises, from oscillators to pendulums">Sete exercícios em Python, de osciladores a pêndulos</small></span><i data-icon="arrow-up-right"></i></a>
+<a href="https://github.com/Geovannisz/DocumentosLaTeX/tree/main/Tutorial%20de%20LaTeX"><i data-icon="graduation-cap"></i><span><b data-en="Writing with LaTeX">Escrita com LaTeX</b><small data-en="A tutorial with its source files and figures">Tutorial com arquivos-fonte e figuras</small></span><i data-icon="arrow-up-right"></i></a>
 </div>
 </section>
 <section id="contato" class="wrap">

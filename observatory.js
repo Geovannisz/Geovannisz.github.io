@@ -10,22 +10,10 @@ function shortDate(iso, english) {
 function repoStats(repo, english) {
   const r = stats?.repos[repo];
   if (!r) return '';
-  const days = Object.keys(r.days || {}).sort();
-  const views = days.reduce((total,day)=>total+r.days[day],0);
-  const metric = (sym,n,name) => '<span>'+icon(sym)+'<b>'+formatNumber(n,english)+'</b> '+name+'</span>';
-  let range = '';
-  if (days.length) {
-    const first = days[0], last = days.at(-1);
-    const gaps = (Date.parse(last)-Date.parse(first))/86400000 + 1 - days.length;
-    const label = first===r.created && !gaps ? (english?'Since launch':'Desde o lançamento') :
-      shortDate(first,english);
-    range = label+' → '+shortDate(last,english);
-    if (gaps) range += ' · '+gaps+(english?' missing days':' dias sem dados');
-  }
+  const metric = (sym,n,name,prefix='') => '<span>'+icon(sym)+'<b>'+prefix+formatNumber(n,english)+'</b> '+name+'</span>';
   return '<div class="repo-stats">'+metric('star',r.stars,english?'Stars':'Estrelas')+
     metric('git-fork',r.forks,'Forks')+
-    (days.length?metric('eye',views,english?'Views':'Visitas'):'')+
-    '</div><div class="range">'+(days.length?range:(english?'Traffic unavailable':'Tráfego indisponível'))+
+    (r.views!=null?metric('eye',r.views,english?'Views':'Visitas',r.inferredDays?'≈':''):'')+
     '</div>'+(r.downloads!=null?'<div class="downloads">'+icon('download')+formatNumber(r.downloads,english)+' downloads</div>':'');
 }
 function renderActivity(english) {

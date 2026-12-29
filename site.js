@@ -58,7 +58,7 @@ $('#lang').onclick = ()=>{
   el.dataset.pt??=el.textContent;
   el.textContent=en?el.dataset.en:el.dataset.pt;
  });
- render(); motionLabel(); updateBeam();
+ render(); motionLabel(); updateBeam(); plotSupernovae();
 };
 function menu(open){
  $('nav').classList.toggle('open',open);
@@ -83,7 +83,7 @@ function tick(){$('time').textContent=clock.format(new Date())+' UTC'}
 tick(); setInterval(tick,1000);
 initBeam();
 const sky=$('#stars'),ctx=sky.getContext('2d'),wave=$('#wave').getContext('2d');
-let stars=[],paused=matchMedia('(prefers-reduced-motion: reduce)').matches,frame,last=0,dx=0,dy=0;
+let stars=[],paused=false,frame,last=0,dx=0,dy=0;
 function size(){
  sky.width=sky.clientWidth;sky.height=sky.clientHeight;
  stars=Array.from({length:Math.min(1100,sky.width*sky.height/1700)},()=>[Math.random()*sky.width,Math.random()*sky.height,Math.random(),Math.random()*6.28]);
@@ -129,4 +129,4 @@ const reveal=new IntersectionObserver(entries=>{
   reveal.unobserve(entry.target);
  }
 });
-all('main>.wrap h2,figure,.lab,.reach,.social').forEach(el=>reveal.observe(el));
+all('main>.wrap h2,figure,.lab,.reach,.social,.library a').forEach(el=>reveal.observe(el));

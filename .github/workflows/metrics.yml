@@ -1,7 +1,7 @@
 name: Portfolio metrics
 on:
   schedule:
-    - cron: '37 9 * * *'
+    - cron: '37 11 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,6 +20,10 @@ jobs:
         env:
           TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
         run: |
+          if [[ "$GITHUB_EVENT_NAME" == schedule && -z "$TRAFFIC_TOKEN" ]] && grep -q "$(date -u +%F)T" metrics.js; then
+            echo "ALREADY_UPDATED=true" >> "$GITHUB_ENV"
+            exit 0
+          fi
           status=0
           if [[ -n "$TRAFFIC_TOKEN" ]]; then
             python3 scripts/metrics.py || status=$?
@@ -30,6 +34,7 @@ jobs:
           if [[ "$status" != 0 && "$status" != 2 ]]; then exit "$status"; fi
           echo "METRICS_STATUS=$status" >> "$GITHUB_ENV"
       - name: Save snapshot and rebuild Pages
+        if: env.ALREADY_UPDATED != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

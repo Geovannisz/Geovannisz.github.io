@@ -167,13 +167,13 @@ footer{font-size:12px}.reach{gap:4px}.reach span{margin-bottom:12px}
 .plots{display:grid;grid-template-columns:1fr 1fr;gap:7%;text-align:center;color:#ccc6c3;font-size:13px}
 .plots canvas{aspect-ratio:1;margin:0 auto 14px;max-width:232px;border-radius:50%;border:1px solid #ffd59d36;background:#08080a}
 #beam{box-shadow:0 0 32px #ff7b1414}
-.reading,.scale,.note,.activity small,.history,.repo-stats,.range,.downloads{font:12px Plex,monospace;color:#bdb7b2}
+.reading,.scale,.activity small,.history,.repo-stats,.downloads{font:12px Plex,monospace;color:#bdb7b2}
 .reading,.history,.activity-head{justify-content:space-between;gap:10px}
 .reading strong,output{font:600 19px Space;color:var(--gold);white-space:nowrap}
 .scale{justify-content:center;gap:12px;margin:20px 0 26px}
 .scale b{width:47%;height:5px;background:linear-gradient(90deg,#0d0b11,#421413,#87211c,#ff7638,#fff1cb);border-radius:8px}
 .lab input{height:32px;margin:4px 0 12px}
-.lab p,.note{font:500 14px/1.65 Manrope;color:#bdbcc0;margin:16px 0 0}
+.lab p{font:500 14px/1.65 Manrope;color:#bdbcc0;margin:16px 0 0}
 .lab .textlink{margin-bottom:0}
 .activity{padding:clamp(18px,3vw,40px);border:1px solid #ffc18335;border-radius:18px;background:radial-gradient(ellipse at top right,#261a11,transparent 62%),#0e0e10;margin:0 0 42px}
 .activity-head a{gap:12px;font:600 19px Space}
@@ -196,9 +196,7 @@ footer{font-size:12px}.reach{gap:4px}.reach span{margin-bottom:12px}
 .repo-stats span,.downloads{gap:6px;font-size:11px}
 .repo-stats svg,.downloads svg{color:var(--gold);width:16px;height:16px}
 .repo-stats b{font:600 16px Space;color:#fafafa}
-.range{font-size:11px;line-height:1.55}
 .downloads{margin-top:10px}
-.note{max-width:96ch}
 .card{min-width:0}
 .card h3{overflow-wrap:anywhere}
 .card div:last-child{margin-bottom:-8px}
@@ -245,5 +243,21 @@ footer{font-size:12px}.reach{gap:4px}.reach span{margin-bottom:12px}
  .activity .numbers{margin-top:0}
 }
 @media(min-width:741px){
- .projects .card:has(.range + div:last-child) .range{margin-bottom:26px}
+ .projects .card:has(.repo-stats + div:last-child) .repo-stats{margin-bottom:26px}
+}
+
+.observations{min-width:0;background:radial-gradient(ellipse at 75% 15%,#26190f,transparent 72%),#0c0b0e;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,32px)}
+.observations .label{justify-content:space-between}
+#hubble{display:block;width:100%;height:clamp(265px,23vw,355px);margin:20px 0;cursor:crosshair;touch-action:pan-y}
+#reading,#sn-id{font:13px Plex;color:var(--gold)}
+#reading{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between}
+#sn{height:36px;margin:4px 0 12px}
+.library a{display:grid;align-items:center;grid-template-columns:auto 1fr auto;padding:26px 4px;gap:clamp(14px,3vw,45px);border-top:1px solid var(--line)}
+.library svg{width:26px;height:26px;color:var(--gold);transition:transform .25s}
+.library a:hover svg:last-child{transform:translate(4px,-4px)}
+.library b{font:600 clamp(20px,2vw,32px) Space;letter-spacing:-.045em}
+.library small{display:block;font-size:14px;color:#bcbcc3;margin-top:6px}
+.reach strong{font-variant-numeric:tabular-nums}
+@media(max-width:900px){
+ #supernovas{grid-template-columns:1fr;gap:26px}
 }

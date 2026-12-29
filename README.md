@@ -10,6 +10,12 @@ Portfólio bilíngue de Geovanni Fernandes Garcia. Abra index.html diretamente o
 - O botão de currículo aponta ao Lattes. O PDF de candidatura não integra o site.
 - O número do WhatsApp vinculado no perfil do GitHub está no endereço wa.me. A foto é o avatar público do GitHub.
 
+## Divulgação e materiais
+
+[Dois Físicos e um Vetor](https://www.youtube.com/@doisfisicos) alcançou 858.378 visualizações. O grupo [Astronomia e Astrofísica](https://www.facebook.com/groups/181112585774626) ultrapassou 285 mil membros. O site também reúne aulas, exercícios e um tutorial de LaTeX.
+
+O gráfico interativo usa as 580 linhas de [dados.csv](https://github.com/Geovannisz/SN_Ia/blob/5c5791471228c8ccc5cc1f2d9ac941ed058704c5/dados.csv) ordenadas por redshift. A escala horizontal é logarítmica. As setas do teclado percorrem as observações no controle deslizante.
+
 ## Fontes editoriais
 
 - [GitHub e métricas de divulgação](https://github.com/Geovannisz), [perfil público](https://geovanni.bio), [Medium no README do COF](https://github.com/Geovannisz/COF), [IF-USP](https://web.if.usp.br/cg/pt-br/users/geovanni), [BINGO](https://bingotelescope.org/team/geovanni-fernandes-garcia/), [EF SET](https://cert.efset.org/BLqw63) e currículo fornecido pelo autor.
@@ -22,8 +28,7 @@ Fontes Manrope, Space Grotesk e IBM Plex Mono e ícones Lucide com licenças em 
 
 O frontend lê metrics.js localmente e nunca recebe credenciais. Para atualizar manualmente com Python 3.11+ e GitHub CLI autenticado, execute `python scripts/metrics.py`. O comando consulta a API GraphQL para as contagens e o calendário, e a API REST para releases e tráfego. O código de saída 2 indica atualização parcial. Em caso de falha na coleta de tráfego, os dias anteriores são preservados. O parâmetro `--skip-traffic` renova apenas as demais métricas.
 
-- O coletor local está configurado no Agendador de Tarefas do Windows como GeovanniDev-Metrics às 06h37 locais. Usa a sessão de login e o GitHub CLI, sem push. Se mover o clone, ajuste o diretório de trabalho da tarefa. A tarefa atualiza o arquivo na cópia local, independentemente da versão publicada.
-- Após o envio à main, .github/workflows/metrics.yml roda às 09h37 UTC e também aceita execução manual. O workflow grava metrics.js na main e solicita a reconstrução do GitHub Pages. A branch precisa aceitar commits do GitHub Actions. O workflow ainda não foi executado remotamente.
-- Para tráfego no Actions, configure o segredo TRAFFIC_TOKEN com um token fine-grained limitado aos nove repositórios dos cartões, permissão Administration de leitura. Sem ele, o workflow preserva a série existente de visitas e atualiza os demais números. [Permissões e janela de 14 dias](https://docs.github.com/en/rest/metrics/traffic#get-page-views).
-- A série começa em 15/12/2026 ou na data de criação do repositório, se posterior. A chave de cada dia é a data UTC. Recoletas substituem os registros coincidentes, preservando dias anteriores. O dia em curso fica de fora. Janelas perdidas aparecem como lacunas. Downloads das releases públicas dos dois mods incluem todos os arquivos, sem deduplicar pessoas.
+- A tarefa GeovanniDev-Metrics do Windows executa `python -B scripts/metrics.py --publish` às 06h37 locais. Com a sessão e o GitHub CLI autenticados, publica apenas metrics.js pela API de conteúdo, verificando o SHA antes de gravar. O restante do clone não é enviado.
+- Às 11h37 UTC, o GitHub Actions verifica se já houve atualização no dia. Caso necessário, atualiza as métricas públicas. Para consultar tráfego também no Actions, use o segredo TRAFFIC_TOKEN com acesso de leitura a Administration nos projetos selecionados.
+- Cada data UTC tem uma única contagem. A base inicial usa a média diária das primeiras 14 datas disponíveis multiplicada pelos dias anteriores sem registro. A partir daí são somadas as diferenças por data. Somente dias encerrados entram na conta. [API de tráfego](https://docs.github.com/en/rest/metrics/traffic#get-page-views).
 - O calendário apresenta o período anual padrão do GitHub ou um ano civil. Os totais seguem a atribuição de contribuições do GitHub e podem incluir outras categorias além de commits, pull requests e reviews. Dias ativos são datas com pelo menos uma contribuição. A visibilidade das contribuições depende da conta que faz a coleta. Nenhum nome de projeto privado é incluído.
